@@ -15,6 +15,9 @@ export const siteOrigin = new URL(siteUrl).origin;
 
 /**
  * Prefix for assets and links; empty on a root deploy or a custom domain.
- * Exported for completeness — Next reads the same value from next.config.ts.
+ * NEXT_PUBLIC_BASE_PATH first because only NEXT_PUBLIC_* vars are inlined into
+ * the client bundle — PAGES_BASE_PATH is set at build time but would be
+ * undefined after hydration, silently dropping the prefix on client nav.
  */
-export const basePath = process.env.PAGES_BASE_PATH ?? "";
+export const basePath =
+  process.env.NEXT_PUBLIC_BASE_PATH ?? process.env.PAGES_BASE_PATH ?? "";
