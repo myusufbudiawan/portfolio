@@ -141,6 +141,25 @@ element of `projects` in `src/lib/projects.ts`. The `plate` field is the reposit
 top-level paths — that is what the card displays, so there is no image to supply. The form
 does not cover `demoUrl` / `demoLabel` / `demoKind`; add those by hand (see Live app embeds).
 
+## Tests
+
+Playwright end-to-end tests live in `e2e/` — navigation, work/case-study routes and the
+404, theme persistence, and `robots.txt`/`sitemap.xml`. Chromium only, reduced motion.
+
+```bash
+npx playwright install chromium   # one-time
+npm run test:e2e                  # uses `npm run dev`; starts it if not running
+```
+
+CI mode builds and serves the production app instead:
+
+```bash
+CI=1 npx playwright test          # `npm run build && npm run start`
+```
+
+On GitHub, `.github/workflows/e2e.yml` runs the suite on every push and pull request and
+uploads the HTML report as an artifact (`playwright-report`, kept 14 days).
+
 ## Verified
 
 Production build (`next build` + `next start`), Chromium via Playwright, measured on the
