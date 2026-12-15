@@ -1,6 +1,6 @@
 # Feature specification: Custom face favicon
 
-- Status: Draft
+- Status: Approved
 - Owner: Yusuf Suraya
 - Last updated: 2026-12-15
 
@@ -84,6 +84,6 @@ Then all pass; no production `.tsx` code changes are required.
 - Automating icon regeneration when `portrait.jpg` changes.
 
 ## 10. Approval
-- Human approver:
-- Approval date:
-- Approved version/commit:
+- Human approver: Yusuf Suraya
+- Approval date: 2026-12-15
+- Approved version/commit: working tree (uncommitted)
